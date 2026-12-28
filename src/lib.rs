@@ -179,12 +179,10 @@ impl Hooks for FallingTrees {
                 let (mass, Some(center)) = (b.mass(p.body).max(0.0).sqrt(), b.center_of_mass(p.body)) else {
                     return false;
                 };
-                for i in 0..3 {
-                    p.linear[i] *= mass;
-                    p.angular[i] *= mass;
-                }
-                b.push(p.body, p.linear, center);
-                b.twist(p.body, p.angular);
+                let linear = [p.linear[0] * mass, p.linear[1] * mass, p.linear[2] * mass];
+                let angular = [p.angular[0] * mass, p.angular[1] * mass, p.angular[2] * mass];
+                b.push(p.body, linear, center);
+                b.twist(p.body, angular);
                 p.ticks -= 1;
                 p.ticks > 0
             });
