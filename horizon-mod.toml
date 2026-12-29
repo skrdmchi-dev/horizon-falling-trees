@@ -1,4 +1,4 @@
-﻿id = "fallingtrees"
+id = "fallingtrees"
 name = "Falling Trees Physics"
 version = "0.1.0"
 description = "Falling Trees Physics port for Horizon, connects to physblock API"
